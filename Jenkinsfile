@@ -4,17 +4,11 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
         jdk 'JDK17'
+        maven 'Maven3'
     }
 
     stages {
-
-        stage('Checkout') {
-            steps {
-                echo 'Customer Service code checkout completed'
-            }
-        }
 
         stage('Build') {
             steps {
@@ -31,27 +25,29 @@ pipeline {
         stage('Package') {
             steps {
                 bat 'mvn package'
+
+                archiveArtifacts artifacts: 'target/*.jar',
+                    fingerprint: true
             }
         }
-        
+
         stage('Deploy to D Drive') {
-		    steps {
-		        bat '''
-		            powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -JarPath "target\\customer-service-0.0.1-SNAPSHOT.jar" -Port 8081
-		        '''
-		    }
-		}
+            steps {
+                bat '''
+                    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -JarPath "target\\customer-service-0.0.1-SNAPSHOT.jar" -Port 8081
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'CI/CD pipeline completed successfully!'
+            echo 'Customer Service deployment completed.'
         }
 
         failure {
-            echo 'Build Failed!'
+            echo 'Pipeline failed. Please check Console Output.'
         }
     }
 }
-}
- (Added D drive deployment configuration)
