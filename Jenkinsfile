@@ -33,6 +33,14 @@ pipeline {
                 bat 'mvn package'
             }
         }
+        
+        stage('Deploy to D Drive') {
+		    steps {
+		        bat '''
+		            powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -JarPath "target\\customer-service-0.0.1-SNAPSHOT.jar" -Port 8081
+		        '''
+		    }
+		}
     }
 
     post {
@@ -45,3 +53,5 @@ pipeline {
         }
     }
 }
+}
+ (Added D drive deployment configuration)
