@@ -1,42 +1,47 @@
+
 pipeline {
 
     agent any
+
+    tools {
+        maven 'Maven3'
+        jdk 'JDK17'
+    }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Customer Service source code checked out'
+                echo 'Customer Service code checkout completed'
             }
         }
 
         stage('Build') {
             steps {
-                bat '.\\mvnw.cmd clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat '.\\mvnw.cmd test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                bat '.\\mvnw.cmd package'
+                bat 'mvn package'
             }
         }
-
     }
 
     post {
         success {
-            echo 'Customer Service Build Successful!'
+            echo 'Build Successful!'
         }
 
         failure {
-            echo 'Customer Service Build Failed!'
+            echo 'Build Failed!'
         }
     }
 }
